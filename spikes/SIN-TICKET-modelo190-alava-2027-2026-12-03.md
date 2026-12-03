@@ -215,13 +215,11 @@ procedimiento (delimitar la B.27 y revisar los casos B.20-26 antes de generar).
 
 - Dump TIME_OUT de las 13:07:08 (ST22).
 - Job RPC190E0 de las 13:16:06 (SM37) y spool 17808.
-- TemSe HR_C190EC_0000009601, con datos personales, que caduca solo el 02-01-2027. Se puede borrar antes en SP11.
+- El TemSe HR_C190EC_0000009601 ya no está: se borró en SP11 el 03-12-2026 y SAP confirmó el borrado.
 - Ventanas propias cerradas.
 
 ### Sigue pendiente
 
-- Leer qué hacen ZHN5 y ZHRX_ENH_RPC190E0_01, y confirmar con una ejecución de prueba de RPC190E0 para Álava
-  (no se ejecutó nada).
 - Si los conceptos de L.05 (/4L0, 2057, 4010) llevan cuotas de Seguridad Social detraídas.
 - T02 (REH).
 - Comparar DH2 con producción.

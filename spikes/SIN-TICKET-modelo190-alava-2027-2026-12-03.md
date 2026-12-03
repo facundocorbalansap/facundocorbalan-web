@@ -118,5 +118,59 @@ Todo por SM30 (visualizar) y SE16. No se modificó nada.
 
 ### Lo que queda en DH2
 
-- Una ventana de SAP abierta por mí (SE16, "Data Browser: Tabla DD02T") dentro de la sesión de Citrix. No se pudo
-  cerrar porque la pantalla pasó a estar en uso. Sin variantes, jobs, spools ni ficheros creados.
+- Nada. La ventana de SAP propia se cerró en la segunda sesión. Sin variantes, jobs, spools ni ficheros creados.
+
+## Segunda sesión en DH2, 3-12-2026 (mandante 202, solo lectura)
+
+Sistema confirmado en Sistema > Status: DH2, mandante 202.
+
+1. **Claves L de Álava (T5EI5, asignación de conceptos de nómina a clave y subclave, región 01, vigentes en
+   2026):**
+
+   | Subclave | Conceptos | Desde |
+   |---|---|---|
+   | L.01 | 9PE2 | 1-3-2017 |
+   | L.05 | /4L0, 2057, 4010 | 2014, 2017, 1900 |
+   | L.24 | 2501, 2505, 2521, 2541, 2561, 2565 | 2025 (2521 desde 2026) |
+   | L.25 | 2567 | 2025 |
+   | L.28 | 4002 | 2019 |
+
+   De las subclaves que cita la OF 705/2026 para el campo Gastos (L.05, L.10, L.27, L.99), **solo L.05 tiene
+   conceptos asignados en Álava**. L.10, L.27 y L.99 no tienen ninguno. Las mismas subclaves aparecen para las
+   regiones 20 y 31.
+   No se miró si los conceptos de L.05 detraen cuotas de Seguridad Social, ni si hubo importes en 2026 (resultados
+   de nómina). Como el texto dice "podrá", informar Gastos en L.05 es opcional.
+2. **ZTP_CL_GASTO_190 no tiene que ver con el campo Gastos:** asigna clases de gasto de viaje (alojamiento, taxi,
+   hotel, kilometraje…) a la subclave L.01 (dietas). Va con ZHRRTV_EXTRACCION_DIETAS_190 ("Extracción de datos de
+   Dietas para el 190").
+3. **Cómo engancha lo propio con el estándar:**
+   - El include **ZHRX_ENH_RPC190E0_01 está incluido dentro de RPC190E0** (D010INC). Hay dos implementaciones de
+     ampliación propias sobre RPC190E0: **ZHN5** y **ZSMARTFORM** (ENHOBJ). Se deduce que el include va por ZHN5;
+     no se abrió el código.
+   - Programas propios (títulos en TRDIRT): ZHRIPY_GRABAR_TEMSE_190 "Grabación TemSe 190", ZHRIPY_NEXEA_190
+     "Certificado de retenciones", ZHR_ANEXO_190 "Anexo del certificado de retenciones", ZTEST_CARGA_MASIVA_190
+     "Carga masiva para el certificado 190", ZHRRTV_EXTRACCION_DIETAS_190.
+   - Las ENHO **ZH_019xx no son del 190**: se enganchan a MP088700, CL_OADP_MODEL, componentes Web Dynpro,
+     CL_HRBAS_INFOTYPE_SERVICES y otros. Se descartan.
+4. **Qué genera el fichero que se presenta a Álava:** sigue sin confirmar. El fichero sale del TemSe de RPC190E0,
+   con la ampliación propia dentro. ZHRIPY_GRABAR_TEMSE_190 graba en el TemSe con diseños propios por año que solo
+   cubren territorio común y Navarra. Se deduce que Álava sale por la lógica estándar de RPC190E0, con la ampliación
+   ZHN5 por encima, pero no se ejecutó nada ni se leyó el código.
+
+### Conclusión para Correos (DH2), actualizada
+
+- **Sin casos afectados en 2026:** nadie de Álava con clave B (registro tipo 3, identificador y B.27) y, de las
+  subclaves L citadas, solo L.05 tiene conceptos (y el campo Gastos es opcional).
+- Lo que queda abierto no es de datos sino de **componentes propios**: la ampliación ZHN5 / ZHRX_ENH_RPC190E0_01
+  dentro de RPC190E0 y el generador TemSe propio. Cuando SAP entregue el cambio del 190 foral de Álava, la
+  ampliación dentro de RPC190E0 tendrá que revisarse en el ajuste de modificaciones (SPAU). Se identifica, no se
+  estima.
+- Opcional: delimitar B.27 de Álava en V_T5E41 al 31-12-2025.
+
+### Sigue pendiente
+
+- Leer qué hacen ZHN5 y ZHRX_ENH_RPC190E0_01, y confirmar con una ejecución de prueba de RPC190E0 para Álava
+  (no se ejecutó nada).
+- Si los conceptos de L.05 (/4L0, 2057, 4010) llevan cuotas de Seguridad Social detraídas.
+- T02 (REH).
+- Comparar DH2 con producción.

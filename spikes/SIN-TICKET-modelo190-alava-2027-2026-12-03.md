@@ -218,8 +218,23 @@ procedimiento (delimitar la B.27 y revisar los casos B.20-26 antes de generar).
 - El TemSe HR_C190EC_0000009601 ya no está: se borró en SP11 el 03-12-2026 y SAP confirmó el borrado.
 - Ventanas propias cerradas.
 
+## Cierre de lo pendiente en DH2 (03-12-2026)
+
+1. **Conceptos de L.05 (T512T, idioma S, MOLGA 04):** /4L0 "Renta exenta por despido", 2057 "Indemnización" y
+   4010 "Sentencia sin Ret. V". Los tres son indemnizaciones por despido. Esas indemnizaciones no cotizan a la
+   Seguridad Social, así que no llevan cuotas detraídas y el campo Gastos no aplica. Esto sale de la norma de
+   cotización, no se leyó en resultados de nómina. Además, en el fichero de prueba de 2026 no salió ningún
+   registro L.05 de Álava. **Sin impacto.**
+2. **RPC190E0, DH2 frente a producción (PH2):** gestión de versiones, "Traer versiones remotas" con PH2. La
+   versión activa de PH2 viene de la orden DH2K929005 (PR00016468, ajustes SPDD/SPAU, importada el
+   07-12-2024). Al comparar las dos versiones activas, SAP dice "No existen diferencias en las sources de esta
+   versión". Se comparó solo el programa principal, sin los includes.
+3. **Customizing (V_T5E41, T5EI5) frente a producción: no se pudo.** SCMP con la conexión PH2 pide entrar en
+   producción con usuario y contraseña. Se canceló sin entrar. Para compararlo hace falta que alguien con
+   acceso a PH2 lo mire, o una conexión que no pida contraseña.
+4. Ventana propia cerrada. Esta parte no deja nada en DH2.
+
 ### Sigue pendiente
 
-- Si los conceptos de L.05 (/4L0, 2057, 4010) llevan cuotas de Seguridad Social detraídas.
+- Comparar V_T5E41 (01/B) y T5EI5 (región 01) con producción: necesita acceso a PH2.
 - T02 (REH).
-- Comparar DH2 con producción.

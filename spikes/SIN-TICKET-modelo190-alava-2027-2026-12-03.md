@@ -230,8 +230,10 @@ procedimiento (delimitar la B.27 y revisar los casos B.20-26 antes de generar).
    07-12-2024). Al comparar las dos versiones activas, SAP dice "No existen diferencias en las sources de esta
    versión". Se comparó solo el programa principal, sin los includes.
 3. **Customizing (V_T5E41, T5EI5) frente a producción: no se pudo.** SCMP con la conexión PH2 pide entrar en
-   producción con usuario y contraseña. Se canceló sin entrar. Para compararlo hace falta que alguien con
-   acceso a PH2 lo mire, o una conexión que no pida contraseña.
+   producción con usuario y contraseña. Se canceló sin entrar. Con SCU0 (Customizing Cross System Viewer, selección
+   manual con V_T5E41, conexión PH2) pasa lo mismo: pide entrar en PH2 y se canceló. La ejecución de comparación
+   0000000081 que se creó para esto se borró. Para compararlo, alguien con acceso a PH2 tiene que lanzar la
+   comparación de SCU0 e iniciar sesión él mismo en PH2.
 4. Ventana propia cerrada. Esta parte no deja nada en DH2.
 
 ### Sigue pendiente

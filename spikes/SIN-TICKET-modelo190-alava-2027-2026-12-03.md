@@ -59,3 +59,64 @@ El artículo segundo (modelo 193: clave C, naturalezas 20 y 21 nuevas, identific
 - Si se pagan por nómina prestaciones de previsión social (clave B).
 - Claves L.05/L.10/L.27/L.99 de Álava con gastos (SS) detraídos.
 - Componentes propios del 190 (SE18/SE19, objetos Z sobre RPC190E0).
+
+## Comprobado en DH2 (Correos), 3-12-2026, mandante 202, solo lectura
+
+Todo por SM30 (visualizar) y SE16. No se modificó nada.
+
+1. **Código de Álava.** El "Modificador de IRPF" (campo CODAU, elemento CODAU) es el código oficial de provincia
+   de Hacienda (ayuda F1 del campo). En el sistema de Correos: **01 = Álava**, 20 = Gipuzkoa, **99 = territorio
+   común** (los registros de PA0062 de territorio común tienen 99). Se deduce 48 = Bizkaia y 31 = Navarra; no se
+   miró.
+2. **V_T5E41 (Claves y subclaves de percepción), modificador 01:** existen B.20 a B.26 (Previsión Social, desde
+   1-1-2015) y **B.27 "Percepciones de la pandemia de la COVID-19 (Previsión Social)", válida del 1-1-2020 al
+   31-12-9999**. La B.27 sigue abierta: si se quiere reflejar la supresión, habría que delimitarla al 31-12-2025.
+   También está B.99 (desde 1-1-2025). La vista tiene 834 entradas en total.
+3. **Empleados de Álava.** PA0062 (datos fiscales) con CODAU = 01 y fin de validez desde el 1-1-2026: **1.313
+   registros** (son registros, no empleados distintos; no se contaron empleados). Con clave B: **0**. Con clave L
+   como clave principal: **0** (se esperaba: las L salen de conceptos de nómina, no del infotipo).
+4. **Clave B en todo el sistema.** PA0062 con clave B vigente en 2026: 5 registros, **todos de territorio común
+   (CODAU 99)**, de 2013 y 2021. Ninguno de Álava.
+5. **PA0090 (ajustes/percepciones de IRPF).** Con CODAU = 01 vigentes en 2026: 76 registros, todos clave A
+   (referencia AJU_IRPF, ajustes 2025/2026 del 1-3-2026). Con subclave 20 a 27: **0**.
+   PA0090 tiene un campo propio **ZZORIGEN** ("Origen"). Identificado, no analizado.
+6. **Componentes propios del 190** (TADIR, objetos Z*190*: 92). Identificados, no analizados por dentro:
+   - Ampliación sobre el estándar: **ZHRX_ENH_RPC190E0_01** (programa, paquete ZHRTV01).
+   - Implementaciones de ampliación ZH_01900, ZH_01901, ZH_01902, ZH_01903, ZH_01905, ZH_01909 (ENHO, paquetes
+     ZHRPY01/ZHRMS01). No se miró a qué punto se enganchan.
+   - Generador propio del fichero por TemSe e interfaz "Nexea": clases ZCL_H_190_NEXEA, ZCL_H_FICHERO_NEXEA_190,
+     ZCL_H_GESTOR_HILOS_190…; programas ZHRIPY_GRABAR_TEMSE_190, ZHRX_GRABAR_TESME_190, ZHRX_NEXEA_190,
+     ZHR_ANEXO_190; transacciones ZH_MAPEO190, ZH_CL_GASTO_190, ZH_190_DIETAS.
+   - Tablas de diseño de registro por año ZTP_T190_<año>_R1 / _R2 / _2F, de 2016 a **2025** (no hay 2026).
+     Según su descripción, R1 = tipo de registro 1, R2 = tipo de registro 2 y **2F = tipo de registro 2 foral
+     Navarra**. No hay tablas para Álava.
+   - Tabla ZTP_CL_GASTO_190 ("Clases de gasto a contemplar en el 190"): relacionada con el campo Gastos, pero no se
+     abrió.
+   - Dueño y uso real (qué genera el fichero que se presenta a Álava): **no se comprobó**.
+
+### Qué cambia en la conclusión
+
+- Para Correos se confirma lo deducido en datos: **ningún perceptor de Álava con clave B** (ni 20-26 ni 27), así que
+  el registro tipo 3, el identificador 481-500 y la supresión de B.27 no tienen casos en 2026.
+- B.27 sigue abierta en V_T5E41 para Álava. Delimitarla es opcional (no hay nadie que la use); se deja como
+  decisión de Facu o para cuando SAP lo entregue.
+- **Matiz nuevo:** Correos no depende solo de RPC190E0. Tiene una ampliación propia sobre RPC190E0 y un generador
+  propio del fichero (TemSe/Nexea) con diseños de registro por año. Si ese generador es el que produce el fichero
+  de Álava, el cambio del tipo 2 (posiciones 481-500) y el registro tipo 3 le afectan al componente propio, no
+  solo al estándar. Como no hay casos B en Álava, el efecto práctico se deduce nulo, pero la longitud del registro
+  y el relleno 395-480 sí hay que revisarlos en el diseño propio si genera el foral de Álava. Se identifica y no se
+  estima, según la regla de componentes propios.
+
+### No se pudo comprobar (pendiente)
+
+- **Claves L.05/L.10/L.27/L.99 de Álava con gastos:** están en conceptos de nómina y acumulación del 190, no en
+  PA0062. No se miró la asignación de conceptos a claves ni los resultados de nómina.
+- Qué genera realmente el fichero de Álava (estándar o el generador Nexea/TemSe) y a qué puntos se enganchan
+  ZHRX_ENH_RPC190E0_01 y las ENHO ZH_019xx. No se revisó SE18/SE19 por punto de ampliación.
+- T02 (REH): no se entró.
+- No se miró si DH2 es igual a producción (gestión de versiones).
+
+### Lo que queda en DH2
+
+- Una ventana de SAP abierta por mí (SE16, "Data Browser: Tabla DD02T") dentro de la sesión de Citrix. No se pudo
+  cerrar porque la pantalla pasó a estar en uso. Sin variantes, jobs, spools ni ficheros creados.

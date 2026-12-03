@@ -49,8 +49,8 @@ El artículo segundo (modelo 193: clave C, naturalezas 20 y 21 nuevas, identific
 4. **Longitud del registro tipo 2:** las posiciones 481-500 pasan de blancos a un campo, que va vacío fuera de
    B.20-26. Sin efecto para quien no tenga esas subclaves.
 5. Conclusión provisional: para un pagador de nómina "normal" con empleados en Álava el cambio se deduce **sin
-   impacto o de solo procedimiento** (comprobar que no hay B.20-27). Hay que esperar a SAP igualmente, porque el
-   informe RPC190E0 tendrá que reconocer el registro tipo 3.
+   impacto o de solo procedimiento** (comprobar que no hay B.20-27). Correos no recibe notas de SAP: si hiciera
+   falta el registro tipo 3, lo tendría que desarrollar Rimini.
 
 ## Pendiente de comprobar en sistema (DH2 y T02)
 
@@ -99,7 +99,7 @@ Todo por SM30 (visualizar) y SE16. No se modificó nada.
 - Para Correos se confirma lo deducido en datos: **ningún perceptor de Álava con clave B** (ni 20-26 ni 27), así que
   el registro tipo 3, el identificador 481-500 y la supresión de B.27 no tienen casos en 2026.
 - B.27 sigue abierta en V_T5E41 para Álava. Delimitarla es opcional (no hay nadie que la use); se deja como
-  decisión de Facu o para cuando SAP lo entregue.
+  decisión de Facu.
 - **Matiz nuevo:** Correos no depende solo de RPC190E0. Tiene una ampliación propia sobre RPC190E0 y un generador
   propio del fichero (TemSe/Nexea) con diseños de registro por año. Si ese generador es el que produce el fichero
   de Álava, el cambio del tipo 2 (posiciones 481-500) y el registro tipo 3 le afectan al componente propio, no
@@ -161,11 +161,26 @@ Sistema confirmado en Sistema > Status: DH2, mandante 202.
 
 - **Sin casos afectados en 2026:** nadie de Álava con clave B (registro tipo 3, identificador y B.27) y, de las
   subclaves L citadas, solo L.05 tiene conceptos (y el campo Gastos es opcional).
-- Lo que queda abierto no es de datos sino de **componentes propios**: la ampliación ZHN5 / ZHRX_ENH_RPC190E0_01
-  dentro de RPC190E0 y el generador TemSe propio. Cuando SAP entregue el cambio del 190 foral de Álava, la
-  ampliación dentro de RPC190E0 tendrá que revisarse en el ajuste de modificaciones (SPAU). Se identifica, no se
-  estima.
-- Opcional: delimitar B.27 de Álava en V_T5E41 al 31-12-2025.
+- Componentes propios (ampliación ZHN5 / ZHRX_ENH_RPC190E0_01 dentro de RPC190E0 y generador TemSe propio):
+  identificados, fuera del análisis. El análisis va solo sobre el estándar.
+
+### ¿Hay que hacer algo? (decisión 3-12-2026, solo estándar)
+
+Correos no recibe notas de SAP: lo que haga falta lo desarrolla Rimini. Cambio por cambio, sobre el estándar:
+
+| Cambio de la OF 705/2026 | Casos en Correos 2026 | Qué hacer |
+|---|---|---|
+| Supresión de B.27 | Ninguno | Customizing: delimitar 01/B/27 en V_T5E41 al 31-12-2025, para que no se pueda asignar. Sin desarrollo |
+| Gastos en L.05/L.10/L.27/L.99 | Solo L.05 tiene conceptos | Nada: es opcional ("podrá") |
+| Identificador 481-500 del tipo 2 | Solo obligatorio en B.20-26: ninguno | Nada, si el estándar deja 481-500 en blanco (se deduce; comprobar) |
+| Registro tipo 3 | Solo B.20-26: ninguno | Nada. Desarrollarlo solo si aparece un caso |
+
+Conclusión: **solo procedimiento, sin desarrollo**. Delimitar B.27 (customizing) y, antes de generar el 190 de
+Álava en enero de 2027, comprobar que no hay perceptores de Álava con B.20-26 (PA0062 / PA0090, CODAU 01). Si
+apareciera alguno, se levanta aparte el desarrollo del registro tipo 3 y del identificador.
+
+Para cerrarlo con evidencia: una ejecución de prueba de RPC190E0 para Álava, ejercicio 2026, en DH2, comprobando
+que el registro tipo 2 tiene 500 posiciones y 481-500 en blanco. No se hizo.
 
 ### Sigue pendiente
 

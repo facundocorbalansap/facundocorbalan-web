@@ -180,7 +180,43 @@ Conclusión: **solo procedimiento, sin desarrollo**. Delimitar B.27 (customizing
 apareciera alguno, se levanta aparte el desarrollo del registro tipo 3 y del identificador.
 
 Para cerrarlo con evidencia: una ejecución de prueba de RPC190E0 para Álava, ejercicio 2026, en DH2, comprobando
-que el registro tipo 2 tiene 500 posiciones y 481-500 en blanco. No se hizo.
+que el registro tipo 2 tiene 500 posiciones y 481-500 en blanco. Hecha el 3-12-2026 (ver abajo).
+
+## Ejecución de prueba de RPC190E0 en DH2, 3-12-2026
+
+Selección: ejercicio 2026, períodos 01-12, persona jurídica CT01 (Correos y Telégrafos), modificador de impuestos
+01, formato de salida 01 (la ayuda F4 del informe lo llama "Araba/Álava"), Modelo 190 con "Fichero en moneda
+presentación" y TemSe. Declaración ordinaria.
+
+1. **En diálogo no termina:** el informe lee toda la plantilla y filtra Álava en los resultados. Se cortó a los
+   600 s con un dump TIME_OUT (programa SAPLHRAC, 03-12-2026 13:07:08).
+2. **En fondo:** job RPC190E0 lanzado a las 13:16:06, terminado en 632 s. Spool 17808 y TemSe
+   **HR_C190EC_0000009601** (43.488 bytes, UTF-16LE, caduca el 02-01-2027).
+3. **Contenido (visto con RPUTMSE0, "Visualización y download de ficheros TemSe"):** 43 registros, 1 de tipo 1 y
+   **42 de tipo 2**. Ordenados por clave: 3 registros L.01 y el resto A.00. **Ningún registro de clave B.**
+   El spool lista además empleados rechazados por no tener infotipo 0001 a 31-12-2026 (bajas); se deduce que por
+   eso salen 42 perceptores y no los más de mil registros de PA0062.
+4. **Estructura del registro tipo 2 del estándar:** el desglose por campos de RPUTMSE0 termina en "Rend.gest.",
+   después de los importes de reducciones por territorio (R.I. Estado, Navarra, Araba, Gipuzkoa y Bizkaia). En el
+   layout del ALV no hay columnas ocultas. **El estándar no tiene ningún campo "Identificador de registro"**: las
+   posiciones 481-500 no las rellena nadie.
+5. **No se pudo ver la línea completa:** SP11 corta la vista antes de la posición 300 y RPUTMSE0 muestra campos, no
+   posiciones. La longitud exacta de 500 y el blanco en 481-500 se deducen de la estructura, no se leyeron byte a
+   byte. Para verlo habría que descargar el TemSe (botón Download de RPUTMSE0), y eso deja un fichero con datos
+   personales en el equipo de Citrix. No se hizo.
+
+### Resultado
+
+Con los datos de 2026, el fichero estándar de Álava sale **sin registros B**, así que no lleva registro tipo 3 ni
+identificador, y el tipo 2 no tiene campo en 481-500. Se confirma la conclusión: **sin desarrollo**, solo
+procedimiento (delimitar la B.27 y revisar los casos B.20-26 antes de generar).
+
+### Lo que queda en DH2 tras la prueba
+
+- Dump TIME_OUT de las 13:07:08 (ST22).
+- Job RPC190E0 de las 13:16:06 (SM37) y spool 17808.
+- TemSe HR_C190EC_0000009601, con datos personales, que caduca solo el 02-01-2027. Se puede borrar antes en SP11.
+- Ventanas propias cerradas.
 
 ### Sigue pendiente
 
